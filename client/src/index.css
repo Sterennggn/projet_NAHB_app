@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ========================================
+   THÈME SYNTHWAVE / NÉON CYBERPUNK
+   Un style futuriste et vibrant
+   ======================================== */
+
+:root {
+  /* Palette principale */
+  --void: #0a0a0f;
+  --dark: #12121a;
+  --darker: #1a1a2e;
+  --surface: #1e1e2e;
+  --surface-light: #252538;
+  
+  /* Néons */
+  --neon-cyan: #00fff5;
+  --neon-pink: #ff00ff;
+  --neon-purple: #bd00ff;
+  --neon-blue: #00a8ff;
+  --neon-orange: #ff6b00;
+  
+  /* Textes */
+  --text-primary: #e8e8ff;
+  --text-secondary: #8888aa;
+  --text-muted: #55556a;
+  
+  /* Effets */
+  --glow-cyan: 0 0 20px rgba(0, 255, 245, 0.5), 0 0 40px rgba(0, 255, 245, 0.3);
+  --glow-pink: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+  --glow-purple: 0 0 20px rgba(189, 0, 255, 0.5), 0 0 40px rgba(189, 0, 255, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--void);
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-size: 17px;
+  line-height: 1.7;
+  position: relative;
+}
+
+/* Grille de fond synthwave */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(180deg, transparent 0%, var(--void) 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 100px,
+      rgba(0, 255, 245, 0.03) 100px,
+      rgba(0, 255, 245, 0.03) 101px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 100px,
+      rgba(255, 0, 255, 0.03) 100px,
+      rgba(255, 0, 255, 0.03) 101px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Effet gradient animé en haut */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400px;
+  background: linear-gradient(180deg, 
+    rgba(189, 0, 255, 0.15) 0%, 
+    rgba(0, 168, 255, 0.08) 30%,
+    transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 3px;
+}
+
+.loading-screen::before {
+  content: '⟳';
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   BOUTONS
+   ======================================== */
+
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  background-size: 200% 200%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-purple) 100%);
+  color: white;
+  box-shadow: var(--glow-pink);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.6), 0 0 60px rgba(255, 0, 255, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--neon-cyan);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: inset 0 0 20px rgba(0, 255, 245, 0.1);
+}
+
+.btn-secondary:hover {
+  background: var(--neon-cyan);
+  color: var(--void);
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff3366 0%, #ff0044 100%);
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 51, 102, 0.4);
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(255, 51, 102, 0.6);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+  color: var(--void);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+}
+
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   FORMULAIRES
+   ======================================== */
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Orbitron', monospace;
+  font-weight: 500;
+  color: var(--neon-cyan);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid var(--surface-light);
+  border-radius: 0;
+  font-size: 16px;
+  font-family: 'Rajdhani', sans-serif;
+  transition: all 0.3s ease;
+  background: var(--surface);
+  color: var(--text-primary);
+  position: relative;
+  z-index: 1;
+  cursor: text;
+}
+
+.form-group select {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300fff5' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  padding-right: 45px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 255, 245, 0.2), inset 0 0 20px rgba(0, 255, 245, 0.05);
+  background: var(--darker);
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   CARTES
+   ======================================== */
+
+.card {
+  background: var(--surface);
+  border-radius: 0;
+  padding: 28px;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--surface-light);
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+/* Ligne néon en haut */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 10px 40px rgba(0, 255, 245, 0.1), 0 0 20px rgba(0, 255, 245, 0.05);
+}
+
+/* ========================================
+   TAGS
+   ======================================== */
+
+.tag {
+  display: inline-block;
+  background: rgba(0, 255, 245, 0.1);
+  color: var(--neon-cyan);
+  padding: 6px 14px;
+  border-radius: 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(0, 255, 245, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   MESSAGES
+   ======================================== */
+
+.error {
+  color: #ff3366;
+  margin-top: 10px;
+  font-size: 14px;
+  padding-left: 20px;
+  position: relative;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.error::before {
+  content: '!';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ff3366;
+  font-weight: bold;
+}
+
+.success {
+  color: #00ff88;
+  margin-top: 10px;
+  font-size: 14px;
+  padding-left: 20px;
+  position: relative;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.success::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ========================================
+   ÉTOILES (NOTATION)
+   ======================================== */
+
+.star {
+  color: var(--surface-light);
+  font-size: 22px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.star.filled {
+  color: var(--neon-orange);
+  text-shadow: 0 0 15px rgba(255, 107, 0, 0.6);
+}
+
+.star:hover {
+  transform: scale(1.3);
+  color: var(--neon-orange);
+}
+
+/* ========================================
+   SCROLLBAR PERSONNALISÉE
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-pink), var(--neon-purple));
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-blue));
+}
+
+/* ========================================
+   SÉLECTION DE TEXTE
+   ======================================== */
+
+::selection {
+  background: rgba(0, 255, 245, 0.3);
+  color: white;
+}
+
+/* ========================================
+   TITRES GLOBAUX
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 30px;
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 30px rgba(0, 255, 245, 0.3);
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), transparent);
+  box-shadow: var(--glow-cyan);
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+/* ========================================
+   LIENS
+   ======================================== */
+
+a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--neon-pink);
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+}
+
+/* ========================================
+   SÉPARATEUR
+   ======================================== */
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+  margin: 35px 0;
+  opacity: 0.5;
+}
+
+/* ========================================
+   ANIMATIONS GLOBALES
+   ======================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+  
+  .container {
+    padding: 25px 15px;
+  }
+  
+  h1 {
+    font-size: 28px;
+  }
+  
+  h2 {
+    font-size: 22px;
+  }
+  
+  .btn {
+    padding: 12px 20px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,279 @@
+.my-stories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.my-stories-header h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 30px;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.my-stories-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), transparent);
+  box-shadow: var(--glow-cyan);
+}
+
+.stories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.story-item {
+  background: var(--surface);
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+  border: 1px solid var(--surface-light);
+}
+
+/* Ligne néon gauche */
+.story-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.story-item:hover {
+  transform: translateX(10px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 30px rgba(0, 255, 245, 0.15);
+}
+
+.story-item:hover::before {
+  opacity: 1;
+}
+
+.story-item-content {
+  flex: 1;
+  padding-left: 15px;
+}
+
+.story-item-content h3 {
+  font-family: 'Orbitron', monospace;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.story-status {
+  margin-bottom: 14px;
+}
+
+.status-badge {
+  padding: 8px 18px;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.status-badge.published {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+  color: var(--void);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+}
+
+.status-badge.draft {
+  background: linear-gradient(135deg, var(--neon-orange) 0%, #cc5500 100%);
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+}
+
+.story-item-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.no-stories {
+  text-align: center;
+  padding: 90px 35px;
+  background: var(--surface);
+  border: 1px solid var(--surface-light);
+}
+
+.no-stories p {
+  font-family: 'Share Tech Mono', monospace;
+  margin-bottom: 30px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.no-stories::before {
+  content: '📚';
+  font-size: 70px;
+  display: block;
+  margin-bottom: 25px;
+  opacity: 0.5;
+}
+
+/* Tableau de bord auteur */
+.author-stats-card {
+  background: var(--darker);
+  padding: 35px;
+  margin-bottom: 35px;
+  color: var(--text-primary);
+  border: 2px solid var(--neon-cyan);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 255, 245, 0.1);
+}
+
+/* Effet de grille en fond */
+.author-stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      rgba(0, 255, 245, 0.02) 50px,
+      rgba(0, 255, 245, 0.02) 51px
+    );
+  pointer-events: none;
+}
+
+.author-stats-card h2 {
+  font-family: 'Orbitron', monospace;
+  margin-bottom: 28px;
+  font-size: 20px;
+  color: var(--neon-cyan);
+  letter-spacing: 2px;
+  text-shadow: var(--glow-cyan);
+  position: relative;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 22px;
+  position: relative;
+}
+
+.stat-box {
+  background: var(--surface);
+  padding: 22px;
+  text-align: center;
+  border: 1px solid var(--surface-light);
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-5px);
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+.stat-number {
+  display: block;
+  font-family: 'Orbitron', monospace;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--neon-pink);
+  margin-bottom: 10px;
+  text-shadow: var(--glow-pink);
+}
+
+.stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mini stats pour chaque histoire */
+.story-mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.mini-stat {
+  background: var(--darker);
+  padding: 8px 15px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--neon-cyan);
+  border: 1px solid var(--surface-light);
+  letter-spacing: 1px;
+}
+
+/* Bouton Stats */
+.btn-info {
+  background: linear-gradient(135deg, var(--neon-blue) 0%, #0066cc 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 168, 255, 0.3);
+}
+
+.btn-info:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 168, 255, 0.5);
+}
+
+.story-description {
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .story-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .story-item-actions {
+    margin-top: 20px;
+    width: 100%;
+  }
+  
+  .my-stories-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

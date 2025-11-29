@@ -1,0 +1,177 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px);
+  padding: 50px 20px;
+  position: relative;
+}
+
+.auth-card {
+  background: var(--surface);
+  padding: 50px 45px;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 10;
+  border: 1px solid var(--surface-light);
+  clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
+}
+
+/* Ligne néon supérieure */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+/* Effet de scan */
+.auth-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(0, 255, 245, 0.03) 50%, 
+    transparent 100%);
+  animation: scan 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0%, 100% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+}
+
+.auth-card form {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card .form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.auth-card .form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Orbitron', monospace;
+  font-weight: 500;
+  color: var(--neon-cyan);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.auth-card h2 {
+  font-family: 'Orbitron', monospace;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--neon-pink);
+  letter-spacing: 3px;
+  text-shadow: var(--glow-pink);
+}
+
+.auth-card .auth-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 35px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.auth-card .form-group input {
+  padding: 16px 20px;
+  font-size: 16px;
+  font-family: 'Rajdhani', sans-serif;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  border: 2px solid var(--surface-light);
+  background: var(--darker);
+  color: var(--text-primary);
+  cursor: text;
+  transition: all 0.3s ease;
+}
+
+.auth-card .form-group input:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 255, 245, 0.2), inset 0 0 15px rgba(0, 255, 245, 0.05);
+}
+
+.auth-card .form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-card .btn-primary {
+  width: 100%;
+  padding: 16px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 30px;
+  color: var(--text-secondary);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+}
+
+.auth-link a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.auth-link a:hover {
+  color: var(--neon-pink);
+  text-shadow: var(--glow-pink);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  margin: 30px 0;
+  color: var(--text-muted);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--surface-light), transparent);
+}
+
+.auth-divider span {
+  padding: 0 18px;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 40px 25px;
+  }
+  
+  .auth-card h2 {
+    font-size: 22px;
+  }
+}
